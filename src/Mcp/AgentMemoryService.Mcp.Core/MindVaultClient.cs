@@ -76,6 +76,18 @@ public sealed class MindVaultClient
         return (await res.Content.ReadFromJsonAsync<SecretRevealDto>(_json, ct))!;
     }
 
+    public async Task<SecretRevealDto> RevealSecretByNameAsync(
+        string namespaceId, string name, CancellationToken ct = default)
+    {
+        var body = new StringContent(
+            JsonSerializer.Serialize(new { Name = name }, _json),
+            Encoding.UTF8, "application/json");
+        var res = await _http.PostAsync(
+            $"/api/namespaces/{namespaceId}/secrets/reveal-by-name", body, ct);
+        await EnsureSuccessAsync(res);
+        return (await res.Content.ReadFromJsonAsync<SecretRevealDto>(_json, ct))!;
+    }
+
     // ── Helpers ───────────────────────────────────────────────
 
     private static async Task EnsureSuccessAsync(HttpResponseMessage res)
