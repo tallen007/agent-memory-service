@@ -147,7 +147,7 @@ builder.Services.AddSingleton<IMemoryCacheService, HybridMemoryCacheService>();
         var ns = http.HttpContext?.Request.Headers["X-Mcp-Namespace"].FirstOrDefault()
             ?? builder.Configuration["Mcp:DefaultNamespaceId"]
             ?? string.Empty;
-        return new MindVaultConfig(ns);
+        return new MindVaultConfig(ns, string.Empty);
     });
     builder.Services
         .AddMcpServer()
@@ -214,6 +214,7 @@ app.MapNamespaceEndpoints();
 app.MapNamespaceMemberEndpoints();
 app.MapMemoryEndpoints();
 app.MapAgentEndpoints();
+app.MapAgentSkillEndpoints();
 app.MapUserEndpoints();
 app.MapSecretEndpoints();
 app.MapOrganizationEndpoints();

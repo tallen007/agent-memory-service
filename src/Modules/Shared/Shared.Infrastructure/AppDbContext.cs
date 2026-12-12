@@ -19,6 +19,7 @@ public sealed class AppDbContext : IdentityDbContext<ApplicationUser, IdentityRo
     public DbSet<MemoryAccessLog> MemoryAccessLogs => Set<MemoryAccessLog>();
     public DbSet<Agent> Agents => Set<Agent>();
     public DbSet<AgentNamespaceMembership> AgentNamespaces => Set<AgentNamespaceMembership>();
+    public DbSet<AgentSkill> AgentSkills => Set<AgentSkill>();
     public DbSet<Secret> Secrets => Set<Secret>();
     public DbSet<Organization> Organizations => Set<Organization>();
     public DbSet<OrganizationMember> OrganizationMembers => Set<OrganizationMember>();
@@ -123,6 +124,21 @@ public sealed class AppDbContext : IdentityDbContext<ApplicationUser, IdentityRo
                 .HasSentinel(AgentPermissions.None)
                 .IsRequired();
             b.HasOne<MemoryNamespace>().WithMany().HasForeignKey(m => m.NamespaceId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        // Agent Skills
+        modelBuilder.Entity<AgentSkill>(b =>
+        {
+            b.ToTable("agent_skills");
+            b.HasKey(s => s.Id);
+            b.Property(s => s.Name).HasMaxLength(200).IsRequired();
+            b.Property(s => s.Description).HasMaxLength(500);
+            b.Property(s => s.Content).HasMaxLength(50000).IsRequired();
+            b.Property(s => s.Category).HasMaxLength(100);
+            b.HasIndex(s => s.AgentId);
+            b.HasIndex(s => new { s.AgentId, s.Category });
+            b.HasQueryFilter(s => s.IsActive);
+            b.HasOne<Agent>().WithMany(a => a.Skills).HasForeignKey(s => s.AgentId).OnDelete(DeleteBehavior.Cascade);
         });
 
         // Secrets

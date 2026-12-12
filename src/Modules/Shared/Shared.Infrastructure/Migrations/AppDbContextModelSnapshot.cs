@@ -84,6 +84,51 @@ namespace AgentMemoryService.Shared.Infrastructure.Migrations
                     b.ToTable("agent_namespaces", (string)null);
                 });
 
+            modelBuilder.Entity("AgentMemoryService.Agents.Core.Entities.AgentSkill", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("AgentId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Category")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasMaxLength(50000)
+                        .HasColumnType("character varying(50000)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AgentId");
+
+                    b.HasIndex("AgentId", "Category");
+
+                    b.ToTable("agent_skills", (string)null);
+                });
+
             modelBuilder.Entity("AgentMemoryService.Memories.Core.Entities.Memory", b =>
                 {
                     b.Property<Guid>("Id")
@@ -602,6 +647,15 @@ namespace AgentMemoryService.Shared.Infrastructure.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("AgentMemoryService.Agents.Core.Entities.AgentSkill", b =>
+                {
+                    b.HasOne("AgentMemoryService.Agents.Core.Entities.Agent", null)
+                        .WithMany("Skills")
+                        .HasForeignKey("AgentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("AgentMemoryService.Memories.Core.Entities.Memory", b =>
                 {
                     b.HasOne("AgentMemoryService.Namespaces.Core.Entities.MemoryNamespace", null)
@@ -714,6 +768,8 @@ namespace AgentMemoryService.Shared.Infrastructure.Migrations
             modelBuilder.Entity("AgentMemoryService.Agents.Core.Entities.Agent", b =>
                 {
                     b.Navigation("Namespaces");
+
+                    b.Navigation("Skills");
                 });
 
             modelBuilder.Entity("AgentMemoryService.Namespaces.Core.Entities.MemoryNamespace", b =>
