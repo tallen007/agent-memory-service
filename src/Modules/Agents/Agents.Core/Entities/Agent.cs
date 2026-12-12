@@ -28,6 +28,9 @@ public sealed class Agent : AuditableEntity
     private readonly List<AgentNamespaceMembership> _namespaces = [];
     public IReadOnlyCollection<AgentNamespaceMembership> Namespaces => _namespaces.AsReadOnly();
 
+    private readonly List<AgentSkill> _skills = [];
+    public IReadOnlyCollection<AgentSkill> Skills => _skills.AsReadOnly();
+
     private Agent() { }
 
     public static Agent Create(string name, string? description = null) =>
